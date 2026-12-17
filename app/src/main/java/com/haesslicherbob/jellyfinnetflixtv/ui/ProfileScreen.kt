@@ -1,6 +1,7 @@
 package com.haesslicherbob.jellyfinnetflixtv.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -67,6 +68,7 @@ private fun ProfileAvatar(user: User, color: Color, onSelect: (User) -> Unit) {
         Box(
             modifier = Modifier
                 .size(100.dp)
+                .border(if (focused) 4.dp else 0.dp, Color.White, CircleShape)
                 .clip(CircleShape)
                 .background(color)
                 .focusable()

@@ -2,6 +2,7 @@ package com.haesslicherbob.jellyfinnetflixtv.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -152,6 +153,7 @@ private fun TopBar(user: User, onChangeProfile: () -> Unit) {
 
 @Composable
 private fun HeroBanner(item: Item, onPlayClick: () -> Unit) {
+    var playFocused by remember { mutableStateOf(false) }
     Box(
         Modifier
             .fillMaxWidth()
@@ -193,12 +195,21 @@ private fun HeroBanner(item: Item, onPlayClick: () -> Unit) {
                 Text("${item.year}", color = NetflixMuted, fontSize = 18.sp)
             }
             Spacer(Modifier.height(20.dp))
-            Button(
-                onClick = onPlayClick,
-                colors = ButtonDefaults.buttonColors(containerColor = NetflixRed),
-                modifier = Modifier.focusable(),
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(NetflixRed)
+                    .border(
+                        width = if (playFocused) 3.dp else 0.dp,
+                        color = Color.White,
+                        shape = RoundedCornerShape(6.dp),
+                    )
+                    .focusable()
+                    .onFocusChanged { playFocused = it.isFocused }
+                    .clickable { onPlayClick() }
+                    .padding(horizontal = 28.dp, vertical = 14.dp),
             ) {
-                Text("▶  Abspielen", color = Color.White, fontSize = 18.sp)
+                Text("▶  Abspielen", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -228,7 +239,7 @@ private fun RowSection(row: Row, onItemClick: (Item) -> Unit) {
 @Composable
 private fun FocusablePoster(item: Item, onItemClick: (Item) -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(if (focused) 1.08f else 1f)
+    val scale by animateFloatAsState(if (focused) 1.12f else 1f)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.width(150.dp),
@@ -238,6 +249,11 @@ private fun FocusablePoster(item: Item, onItemClick: (Item) -> Unit) {
                 .width(150.dp)
                 .height(225.dp)
                 .graphicsLayer { scaleX = scale; scaleY = scale }
+                .border(
+                    width = if (focused) 3.dp else 0.dp,
+                    color = Color.White,
+                    shape = RoundedCornerShape(8.dp),
+                )
                 .clip(RoundedCornerShape(8.dp))
                 .background(NetflixCard)
                 .focusable()
