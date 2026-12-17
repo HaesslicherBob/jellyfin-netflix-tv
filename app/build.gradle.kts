@@ -12,13 +12,28 @@ android {
         applicationId = "com.haesslicherbob.jellyfinnetflixtv"
         minSdk = 21
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
+    }
+
+    // Stabiler Key im Repo: Updates installieren sauber drüber (sonst neuer
+    // Debug-Key je CI-Runner -> INSTALL_FAILED_UPDATE_INCOMPATIBLE).
+    signingConfigs {
+        create("stable") {
+            storeFile = rootProject.file("keystore.jks")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("stable")
+        }
+        debug {
+            signingConfig = signingConfigs.getByName("stable")
         }
     }
 
